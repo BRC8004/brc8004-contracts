@@ -1,0 +1,224 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AgentDoesNotExist",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "FeedbackAlreadyRevoked",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "FeedbackDoesNotExist",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidFeedbackIndex",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidIdentityRegistry",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "NotFeedbackOwner",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SelfFeedbackNotAllowed",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "agentId", "type": "uint256" },
+      { "indexed": true, "name": "clientAddress", "type": "address" },
+      { "indexed": false, "name": "feedbackIndex", "type": "uint256" },
+      { "indexed": false, "name": "value", "type": "int128" },
+      { "indexed": false, "name": "tag1", "type": "string" }
+    ],
+    "name": "FeedbackGiven",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "agentId", "type": "uint256" },
+      { "indexed": true, "name": "clientAddress", "type": "address" },
+      { "indexed": false, "name": "feedbackIndex", "type": "uint256" }
+    ],
+    "name": "FeedbackRevoked",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "agentId", "type": "uint256" },
+      { "indexed": true, "name": "clientAddress", "type": "address" },
+      { "indexed": false, "name": "feedbackIndex", "type": "uint256" },
+      { "indexed": false, "name": "responseIndex", "type": "uint256" }
+    ],
+    "name": "ResponseAppended",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "clientAddress", "type": "address" },
+      { "name": "feedbackIndex", "type": "uint256" },
+      { "name": "responseURI", "type": "string" },
+      { "name": "responseHash", "type": "bytes32" }
+    ],
+    "name": "appendResponse",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "agentId", "type": "uint256" }],
+    "name": "getFeedbackClients",
+    "outputs": [{ "name": "", "type": "address[]" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "clientAddress", "type": "address" }
+    ],
+    "name": "getFeedbackCount",
+    "outputs": [{ "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "clientAddress", "type": "address" },
+      { "name": "feedbackIndex", "type": "uint256" }
+    ],
+    "name": "getResponses",
+    "outputs": [
+      {
+        "components": [
+          { "name": "responseURI", "type": "string" },
+          { "name": "responseHash", "type": "bytes32" },
+          { "name": "timestamp", "type": "uint256" }
+        ],
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "clientAddresses", "type": "address[]" },
+      { "name": "tag1", "type": "string" },
+      { "name": "tag2", "type": "string" }
+    ],
+    "name": "getSummary",
+    "outputs": [
+      { "name": "count", "type": "uint256" },
+      { "name": "summaryValue", "type": "int256" },
+      { "name": "summaryValueDecimals", "type": "uint8" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "value", "type": "int128" },
+      { "name": "valueDecimals", "type": "uint8" },
+      { "name": "tag1", "type": "string" },
+      { "name": "tag2", "type": "string" },
+      { "name": "endpoint", "type": "string" },
+      { "name": "feedbackURI", "type": "string" },
+      { "name": "feedbackHash", "type": "bytes32" }
+    ],
+    "name": "giveFeedback",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "identityRegistry",
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "identityRegistry_", "type": "address" }],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "clientAddress", "type": "address" },
+      { "name": "feedbackIndex", "type": "uint256" }
+    ],
+    "name": "readFeedback",
+    "outputs": [
+      { "name": "value", "type": "int128" },
+      { "name": "valueDecimals", "type": "uint8" },
+      { "name": "tag1", "type": "string" },
+      { "name": "tag2", "type": "string" },
+      { "name": "endpoint", "type": "string" },
+      { "name": "feedbackURI", "type": "string" },
+      { "name": "feedbackHash", "type": "bytes32" },
+      { "name": "timestamp", "type": "uint256" },
+      { "name": "revoked", "type": "bool" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "renounceOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "name": "agentId", "type": "uint256" },
+      { "name": "feedbackIndex", "type": "uint256" }
+    ],
+    "name": "revokeFeedback",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "name": "newOwner", "type": "address" }],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]
